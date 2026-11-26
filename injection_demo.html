@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 13 SQL Injection Simulation</title>
+</head>
+<body>
+    <h1>SQL Injection Simulation</h1>
+    <p>This demo uses sample data and does not connect to a database.</p>
+
+    <form id="lookup">
+        <label for="name">Student Name</label>
+        <input id="name" value="Nia" required>
+        <button type="submit">Search</button>
+        <button type="button" id="simulate">Simulate SQL injection</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th scope="col">Student Name</th>
+                <th scope="col">Student ID</th>
+                <th scope="col">Major</th>
+            </tr>
+        </thead>
+        <tbody id="results"></tbody>
+    </table>
+
+    <script>
+        const students = [
+            ['Nia', 1001, 'Information Technology'],
+            ['Ashley', 1002, 'Biology'],
+            ['Michael', 1003, 'Computer Science'],
+            ['Jessica', 1004, 'Business']
+        ];
+
+        const results = document.querySelector('#results');
+        const status = document.querySelector('#status');
+
+        function showRows(rows, message) {
+            results.replaceChildren();
+            for (const student of rows) {
+                const row = results.insertRow();
+                for (const value of student) {
+                    row.insertCell().textContent = value;
+                }
+            }
+            status.textContent = message;
+        }
+
+        document.querySelector('#lookup').addEventListener('submit', event => {
+            event.preventDefault();
+            const name = document.querySelector('#name').value.trim().toLowerCase();
+            const matches = students.filter(student => student[0].toLowerCase() === name);
+            showRows(matches, `${matches.length} matching record(s).`);
+        });
+
+        document.querySelector('#simulate').addEventListener('click', () => {
+            showRows(students, 'Simulated outcome: all four sample records were returned.');
+        });
+    </script>
+</body>
+</html>
